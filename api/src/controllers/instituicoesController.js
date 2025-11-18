@@ -1,4 +1,4 @@
-import * as InstituicaoModel from "../models/InstituicoesModel.js";
+import * as InstituicaoService from "../services/InstituicaoService.js";
 import * as responses from '../utils/responses.js';
 import * as InstituicaoUsuarioModel from "../models/InstituicaoUsuarioModel.js";
 
@@ -26,7 +26,7 @@ export const cadastrar = async (req, res) => {
 
         const instituicao = { organizador, nome, descricao };
 
-        const instituicaoCriada = await InstituicaoModel.cadastrar(instituicao);
+  const instituicaoCriada = await InstituicaoService.cadastrarInstituicao(instituicao);
         InstituicaoUsuarioModel.cadastrar({instituicao: instituicaoCriada.id, usuario: organizador, aceito: true});
         return responses.created(res, {message: "Instituição cadastrada com sucesso", data: instituicaoCriada});
     } catch (error) {

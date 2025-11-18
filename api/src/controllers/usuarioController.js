@@ -1,5 +1,5 @@
 // controller/usuarioController.js
-import * as UsuarioModel from "../models/UsuarioModel.js";
+import * as UsuarioService from "../services/UsuarioService.js";
 import * as Sessoes from '../models/SessoesModel.js';
 import * as responses from '../utils/responses.js';
 
@@ -32,7 +32,7 @@ export const cadastrar = async (req, res) => {
       return responses.error(res, { statusCode: 400, message: "Todos os campos são obrigatórios" });
     }
 
-    const newUsuario = await UsuarioModel.cadastrar(req.body);
+    const newUsuario = await UsuarioService.cadastrarUsuario(req.body);
     delete newUsuario.senha;
 
     return responses.created(res, { message: "Usuário cadastrado com sucesso", data: newUsuario });

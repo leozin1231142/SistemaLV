@@ -1,4 +1,4 @@
-import * as InstituicaoUsuarioModel from "../models/InstituicaoUsuarioModel.js";
+import * as InstituicaoUsuarioService from "../services/InstituicaoUsuarioService.js";
 import * as InstituicaoModel from "../models/InstituicoesModel.js";
 import * as responses from "../utils/responses.js";
 
@@ -22,7 +22,7 @@ export const solicitarCadastro = async (req, res) => {
     }
 
     // Verifica se já existe vínculo
-    const jaExiste = await InstituicaoUsuarioModel.verificarVinculo({ instituicao, usuario });
+  const jaExiste = await InstituicaoUsuarioService.verificarVinculoService({ instituicao, usuario });
     if (jaExiste) {
       return responses.error(res, {
         statusCode: 409,
@@ -30,7 +30,7 @@ export const solicitarCadastro = async (req, res) => {
       });
     }
 
-    const novoVinculo = await InstituicaoUsuarioModel.solicitarCadastro({ instituicao, usuario });
+  const novoVinculo = await InstituicaoUsuarioService.solicitarCadastroService({ instituicao, usuario });
     return responses.created(res, { message: "Solicitação enviada com sucesso.", data: novoVinculo });
   } catch (error) {
     return responses.error(res, { message: error.message });
